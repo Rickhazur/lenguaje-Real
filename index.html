@@ -595,7 +595,7 @@ function templateForLevel(code){
       > Ejecutar como "Yo" > Acceso "Cualquier usuario".
    4) Copia la URL que te da (termina en /exec) y pégala abajo.
 --------------------------------------------------------- */
-const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyH-vaLLj5sc1T1EJiB7ZlGQuRTBHUkkOHPWg2uoTtaCBoy9lr_WbflOps7k6ImWwSA/exec";
+const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwjSq1fZPHqztrL1gyJTMjq4fPKe3OG5nY7DYmInRngi_gECAgXVVOfyTS97dlRWtqc/exec";
 
 async function saveLead(record){
   // Respaldo local (para que el panel /?admin=1 siga funcionando como bitácora secundaria)
@@ -753,7 +753,9 @@ El array "curriculum" debe tener exactamente 10 elementos.`;
     lang: c.name,
     level: finalResult.level,
     levelLabel: finalResult.levelLabel,
-    date: new Date().toISOString()
+    date: new Date().toISOString(),
+    summary: finalResult.summary || "",
+    curriculum: (finalResult.curriculum || []).map(item => `Clase ${item.clase}: ${item.titulo} — ${item.foco}`).join(" | ")
   });
 
   setState({step:"results", result: finalResult});
