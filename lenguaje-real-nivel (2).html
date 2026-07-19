@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenguaje Real — Descubre tu nivel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-2:#1D2E52;
+    --paper:#FBF6EC;
+    --paper-2:#F3EBD8;
+    --line:#DED0AE;
+    --amber:#E8A33D;
+    --amber-dark:#C97F1E;
+    --stamp:#C1443C;
+    --teal:#1F6F5C;
+    --text:#201C14;
+    --text-soft:#5B5343;
+    --cream:#F7EFDD;
+    --radius:14px;
+    --shadow: 0 12px 30px rgba(20,33,61,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(232,163,61,0.12), transparent 45%),
+      radial-gradient(circle at 90% 100%, rgba(193,68,60,0.10), transparent 40%);
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 14px 60px;
+  }
+  .app{
+    width:100%;
+    max-width:640px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:2px 4px 20px;
+    color:var(--cream);
+  }
+  .brand-mark{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-stamp{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--amber);
+    transform:rotate(-8deg);
+  }
+  .brand-name{
+    font-family:'Spectral',serif;font-weight:700;font-size:19px;letter-spacing:0.2px;
+  }
+  .brand-tag{
+    font-family:'Space Mono',monospace;font-size:10.5px;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;
+  }
+  .passport{
+    background:var(--paper);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    position:relative;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+  .passport::before{
+    content:"";
+    position:absolute;top:0;left:0;right:0;height:6px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 14px, var(--amber) 14px 28px);
+  }
+  .passport-inner{padding:30px 26px 26px;}
+  @media (max-width:480px){ .passport-inner{padding:24px 18px 22px;} }
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--amber-dark);margin:0 0 8px;
+  }
+  h1.title{
+    font-family:'Spectral',serif;font-weight:700;
+    font-size:28px;line-height:1.15;margin:0 0 14px;color:var(--ink);
+  }
+  p.lead{ font-size:15.5px;line-height:1.6;color:var(--text-soft);margin:0 0 22px;}
+
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block;font-size:12.5px;font-weight:600;color:var(--text-soft);
+    margin-bottom:6px;text-transform:uppercase;letter-spacing:0.6px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;padding:12px 13px;border-radius:9px;
+    border:1.5px solid var(--line);background:#fff;
+    font-family:'Inter',sans-serif;font-size:15px;color:var(--text);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;border-color:var(--amber-dark);
+  }
+  .field textarea{resize:vertical;min-height:130px;line-height:1.55;}
+
+  .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:420px){ .choice-row{grid-template-columns:1fr;} }
+  .choice{
+    border:1.5px solid var(--line);border-radius:10px;padding:14px 14px;
+    cursor:pointer;background:#fff;transition:border-color .15s, background .15s;
+    font-size:14.5px;font-weight:600;color:var(--text);
+  }
+  .choice:hover{border-color:var(--amber-dark);}
+  .choice.selected{border-color:var(--ink);background:var(--cream);}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 22px;border-radius:9px;border:none;cursor:pointer;
+    font-family:'Inter',sans-serif;font-weight:700;font-size:15px;
+    transition:transform .12s, opacity .12s;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--ink);color:var(--cream);}
+  .btn-primary:hover{background:var(--ink-2);}
+  .btn-primary:disabled{opacity:0.4;cursor:not-allowed;}
+  .btn-outline{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
+  .btn-amber{background:var(--amber);color:var(--ink);}
+  .btn-amber:hover{background:var(--amber-dark);color:#fff;}
+  .btn-row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+  .btn-full{width:100%;}
+
+  .progress-track{
+    display:flex;gap:5px;margin:0 0 22px;
+  }
+  .progress-seg{flex:1;height:5px;border-radius:4px;background:var(--line);}
+  .progress-seg.done{background:var(--teal);}
+  .progress-seg.active{background:var(--amber-dark);}
+  .progress-label{
+    font-family:'Space Mono',monospace;font-size:11px;color:var(--text-soft);
+    margin:0 0 8px;letter-spacing:0.5px;
+  }
+
+  .passage-box{
+    background:var(--paper-2);border-left:3px solid var(--amber-dark);
+    border-radius:6px;padding:16px 17px;margin-bottom:20px;
+    font-size:14.5px;line-height:1.65;color:var(--text);
+  }
+  .passage-box h3{margin:0 0 8px;font-family:'Spectral',serif;font-size:16px;}
+
+  .q-count{font-size:13px;color:var(--text-soft);margin-bottom:4px;}
+  .q-text{font-family:'Spectral',serif;font-weight:600;font-size:18px;margin:0 0 16px;color:var(--ink);}
+
+  .listen-box{
+    background:var(--ink);color:var(--cream);border-radius:10px;
+    padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:20px;
+  }
+  .listen-btn{
+    width:46px;height:46px;border-radius:50%;background:var(--amber);border:none;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+    font-size:18px;color:var(--ink);
+  }
+  .listen-btn:disabled{opacity:0.35;cursor:not-allowed;}
+  .listen-meta{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--amber);}
+  .listen-title{font-weight:700;font-size:14.5px;margin-bottom:3px;}
+
+  .word-count{font-size:12.5px;color:var(--text-soft);margin-top:6px;text-align:right;}
+  .word-count.ok{color:var(--teal);font-weight:700;}
+
+  .loader-wrap{text-align:center;padding:40px 10px;}
+  .stamp-spin{
+    width:70px;height:70px;border-radius:50%;border:3px solid var(--line);
+    border-top-color:var(--amber-dark);margin:0 auto 20px;
+    animation:spin 0.9s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .result-stamp{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:10px 0 26px;
+  }
+  .stamp-circle{
+    width:128px;height:128px;border-radius:50%;
+    border:4px solid var(--stamp);color:var(--stamp);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-6deg);
+    font-family:'Space Mono',monospace;
+    animation:stampIn .5s cubic-bezier(.2,1.4,.4,1);
+    margin-bottom:16px;
+  }
+  @keyframes stampIn{
+    0%{transform:rotate(-6deg) scale(2.2);opacity:0;}
+    60%{transform:rotate(-6deg) scale(0.94);opacity:1;}
+    100%{transform:rotate(-6deg) scale(1);}
+  }
+  .stamp-level{font-size:34px;font-weight:700;line-height:1;}
+  .stamp-sub{font-size:9.5px;letter-spacing:1px;margin-top:4px;text-transform:uppercase;}
+  .result-label{font-family:'Spectral',serif;font-size:20px;font-weight:700;color:var(--ink);margin:0 0 6px;}
+  .result-summary{font-size:14.5px;color:var(--text-soft);line-height:1.6;max-width:480px;margin:0 auto;}
+
+  .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;}
+  @media (max-width:420px){.score-grid{grid-template-columns:1fr;}}
+  .score-card{background:var(--paper-2);border-radius:10px;padding:14px 15px;}
+  .score-card-label{font-size:11.5px;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-soft);font-weight:700;margin-bottom:8px;}
+  .score-bar-bg{height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .score-bar-fill{height:100%;background:var(--teal);border-radius:4px;}
+  .score-num{font-family:'Space Mono',monospace;font-size:12.5px;margin-top:6px;color:var(--text);}
+
+  .sw-block{margin-bottom:18px;}
+  .sw-title{font-family:'Spectral',serif;font-weight:700;font-size:15.5px;margin:0 0 8px;color:var(--ink);}
+  .sw-list{margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--text);}
+  .sw-list li{margin-bottom:4px;}
+
+  .curriculum-list{list-style:none;margin:0;padding:0;counter-reset:clase;}
+  .curriculum-item{
+    counter-increment:clase;
+    display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);
+  }
+  .curriculum-item:last-child{border-bottom:none;}
+  .curriculum-num{
+    font-family:'Space Mono',monospace;font-weight:700;font-size:13px;
+    width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .curriculum-title{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:2px;}
+  .curriculum-focus{font-size:13px;color:var(--text-soft);line-height:1.4;}
+
+  .cta-box{
+    background:var(--ink);border-radius:12px;padding:22px 20px;margin-top:26px;text-align:center;
+  }
+  .cta-box h3{color:var(--cream);font-family:'Spectral',serif;font-size:18px;margin:0 0 8px;}
+  .cta-box p{color:#C9CFDE;font-size:13.5px;margin:0 0 16px;line-height:1.5;}
+
+  .footer-note{
+    text-align:center;margin-top:18px;font-size:11.5px;color:#8891AE;
+  }
+  .footer-note a{color:var(--amber);text-decoration:none;}
+
+  .admin-row{
+    display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;
+  }
+  .error-note{
+    background:#FBE6E4;border:1px solid var(--stamp);color:#7A2A24;padding:10px 12px;
+    border-radius:8px;font-size:13px;margin-bottom:16px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand">
+    <div class="brand-mark">
+      <div class="brand-stamp">LR</div>
+      <div>
+        <div class="brand-name">Lenguaje Real</div>
+        <div class="brand-tag">Pasaporte de nivel</div>
+      </div>
+    </div>
+  </div>
+  <div class="passport">
+    <div class="passport-inner" id="main"></div>
+  </div>
+  <div class="footer-note" id="footerNote">Lenguaje Real · Test de nivel estilo Cambridge (CEFR)</div>
+</div>
+
+<script>
+/* ---------------------------------------------------------
+   CONTENIDO DEL TEST — banco adaptativo por nivel
+--------------------------------------------------------- */
+const TIERS = ["A2","B1","B2","C1"]; // índice 0-3, peso = índice+1
+
+const CONTENT = {
+  en: {
+    name: "inglés",
+    ttsLang: "en-US",
+    vocabBank: [
+      [ // A2 (0)
+        {q:"She ___ to school every day.", options:["go","goes","going","gone"], correct:1},
+        {q:"Choose the opposite of \u201Cexpensive\u201D:", options:["cheap","heavy","quick","soft"], correct:0},
+        {q:"They ___ a big house near the beach.", options:["has","have","having","had"], correct:1}
+      ],
+      [ // B1 (1)
+        {q:"If it rains tomorrow, we ___ the picnic.", options:["cancel","will cancel","canceled","would cancel"], correct:1},
+        {q:"He's been living here ___ 2015.", options:["for","since","during","at"], correct:1},
+        {q:"I wish I ___ more time to finish this.", options:["have","had","having","will have"], correct:1}
+      ],
+      [ // B2 (2)
+        {q:"Choose the word closest in meaning to \u201Creluctant\u201D:", options:["unwilling","excited","certain","curious"], correct:0},
+        {q:"By the time we arrived, the meeting ___ already started.", options:["has","had","have","was"], correct:1},
+        {q:"She's not used to ___ up so early.", options:["wake","waking","woken","woke"], correct:1}
+      ],
+      [ // C1 (3)
+        {q:"Despite ___ tired, she finished the marathon.", options:["be","being","been","to be"], correct:1},
+        {q:"Had I known about the traffic, I ___ earlier.", options:["would leave","would have left","left","leave"], correct:1},
+        {q:"The committee's decision, ___ controversial, was ultimately upheld.", options:["while","despite","because","unless"], correct:0}
+      ]
+    ],
+    reading: {
+      foundational: {
+        title: "Remote Work",
+        passage: "In the last few years, many companies have allowed employees to work from home. Supporters say this saves time and reduces stress, since people no longer need to commute. However, critics argue that remote work can make teamwork more difficult and blur the line between personal and professional life. Some companies now offer a hybrid model, combining office days with remote days, hoping to get the best of both worlds.",
+        questions: [
+          {q:"What is the passage mainly about?", options:["The history of offices","The advantages and disadvantages of remote work","How to reduce commuting costs","A company's hiring process"], correct:1, level:1},
+          {q:"According to the text, what is one benefit of remote work mentioned?", options:["Better teamwork","More travel","Saving time","Higher salaries"], correct:2, level:2},
+          {q:"What can be inferred about hybrid models?", options:["They are illegal in most countries","They try to combine benefits of both office and remote work","They are only for managers","They eliminate all commuting"], correct:1, level:2},
+          {q:"In this context, the word \u201Cblur\u201D is closest in meaning to:", options:["sharpen","confuse","remove","strengthen"], correct:1, level:3}
+        ]
+      },
+      advanced: {
+        title: "The Ethics of Automation",
+        passage: "As artificial intelligence takes on tasks once reserved for humans, societies face a difficult question: who is accountable when an automated system causes harm? Some argue that regulation should lag behind innovation, allowing engineers the freedom to experiment. Others insist that safeguards must be embedded before deployment, not bolted on afterward. What is rarely disputed, however, is that public trust, once eroded, is exceedingly difficult to rebuild.",
+        questions: [
+          {q:"What tension does the passage describe?", options:["Whether AI should replace human workers entirely","How to balance innovation with regulation and accountability","The cost of building automated systems","Which countries lead in AI research"], correct:1, level:2},
+          {q:"What do 'others' in the passage believe?", options:["Regulation should come after deployment","Safeguards should be built in from the start","Trust doesn't matter in this debate","Engineers should have no oversight"], correct:1, level:3},
+          {q:"What can be inferred about public trust, according to the text?", options:["It rebuilds quickly once lost","It is fragile and hard to restore","It has no connection to automation","It only matters to regulators"], correct:1, level:3},
+          {q:"The word \u201Ceroded\u201D is closest in meaning to:", options:["strengthened","gradually damaged","measured","ignored"], correct:1, level:4}
+        ]
+      }
+    },
+    listening: {
+      foundational: [
+        {
+          title:"Clip 1 — At a café",
+          text:"Good morning! I'd like a medium coffee with milk, please. Actually, could you make that a large one? And do you have any gluten-free pastries today? Great, I'll take one of those too. How much is that in total?",
+          questions:[
+            {q:"What size coffee does the customer finally order?", options:["Small","Medium","Large","Extra large"], correct:2, level:1},
+            {q:"What does the customer ask about besides coffee?", options:["Tea flavors","Gluten-free pastries","Wifi password","Opening hours"], correct:1, level:1}
+          ]
+        },
+        {
+          title:"Clip 2 — Weekend plans",
+          text:"I was really looking forward to hiking this weekend, but the forecast changed completely. Instead of sunshine, we're now expecting heavy rain from Saturday morning through Sunday night. So instead of the mountains, a few of us are thinking about visiting that new art exhibition downtown. It's not what I originally planned, but it might actually turn out to be a nice change.",
+          questions:[
+            {q:"Why did the speaker change their plans?", options:["They got sick","The weather forecast changed","The mountains were closed","They lost interest in hiking"], correct:1, level:2},
+            {q:"How does the speaker feel about the new plan?", options:["Angry","Indifferent, possibly positive","Devastated","Confused"], correct:1, level:2}
+          ]
+        }
+      ],
+      advanced: [
+        {
+          title:"Clip 1 — Rescheduling an interview",
+          text:"Hi, I'm calling about our interview scheduled for Thursday at ten. Something's come up on my end — would it be possible to push it back to Friday afternoon instead? I know it's short notice, and I really do apologize for the inconvenience. I just want to make sure I can give the conversation my full attention rather than rushing through it.",
+          questions:[
+            {q:"Why is the caller asking to reschedule?", options:["They no longer want the job","Something unexpected came up","They forgot about the interview","The interviewer canceled first"], correct:1, level:3},
+            {q:"What does the caller want to avoid?", options:["Being late","Rushing through the conversation","Talking too much","Missing the deadline"], correct:1, level:3}
+          ]
+        },
+        {
+          title:"Clip 2 — A change of mind",
+          text:"I used to think that working longer hours was simply the price of ambition, something you paid without question if you wanted to get ahead. Lately, though, I've come around to a different view: burnout doesn't make you more dedicated, it just makes you less effective, and eventually, less present in the parts of life that actually sustain you.",
+          questions:[
+            {q:"What was the speaker's previous belief?", options:["Long hours were unnecessary","Long hours were simply the cost of ambition","Ambition was overrated","Effectiveness mattered more than hours"], correct:1, level:4},
+            {q:"What is the speaker's current view on burnout?", options:["It proves dedication","It reduces effectiveness without helping","It is impossible to avoid","It only affects certain careers"], correct:1, level:4}
+          ]
+        }
+      ]
+    },
+    writing: {
+      prompt: "Describe a challenge you faced recently and how you solved it.",
+      hint:"Write 80–120 words.",
+      minWords: 60
+    }
+  },
+  es: {
+    name: "español",
+    ttsLang: "es-ES",
+    vocabBank: [
+      [ // A2
+        {q:"Ella ___ al mercado todos los sábados.", options:["va","iba","fue","iría"], correct:0},
+        {q:"Elige el opuesto de \u201Cbarato\u201D:", options:["caro","pesado","rápido","suave"], correct:0},
+        {q:"Ellos ___ una casa grande cerca de la playa.", options:["tiene","tienen","teniendo","tenía"], correct:1}
+      ],
+      [ // B1
+        {q:"Si mañana llueve, ___ la excursión.", options:["cancelamos","cancelaremos","cancelábamos","cancelaríamos"], correct:1},
+        {q:"Vivo aquí ___ 2015.", options:["desde","durante","por","hace"], correct:0},
+        {q:"Ojalá ___ más tiempo para terminar esto.", options:["tengo","tuviera","tendré","tenía"], correct:1}
+      ],
+      [ // B2
+        {q:"Elige la palabra más cercana a \u201Creacio\u201D:", options:["indeciso","entusiasta","seguro","curioso"], correct:0},
+        {q:"Cuando llegamos, la reunión ya ___ empezado.", options:["ha","había","habría","hubo"], correct:1},
+        {q:"No está acostumbrada a ___ tan temprano.", options:["despertar","despertarse","despertando","despertó"], correct:1}
+      ],
+      [ // C1
+        {q:"A pesar de ___ cansada, terminó la maratón.", options:["estar","estando","estado","ser"], correct:1},
+        {q:"De haber sabido del tráfico, ___ antes.", options:["habría salido","salí","saldría","salgo"], correct:0},
+        {q:"La decisión del comité, ___ controvertida, finalmente se mantuvo.", options:["aunque","a pesar","porque","a menos que"], correct:0}
+      ]
+    ],
+    reading: {
+      foundational: {
+        title:"El teletrabajo",
+        passage:"En los últimos años, muchas empresas han permitido que sus empleados trabajen desde casa. Quienes lo defienden dicen que esto ahorra tiempo y reduce el estrés, ya que las personas ya no necesitan desplazarse a la oficina. Sin embargo, los críticos argumentan que el trabajo remoto puede dificultar el trabajo en equipo y difuminar la línea entre la vida personal y la profesional. Algunas empresas ahora ofrecen un modelo híbrido, combinando días de oficina con días remotos, con la esperanza de obtener lo mejor de ambos mundos.",
+        questions:[
+          {q:"¿De qué trata principalmente el texto?", options:["La historia de las oficinas","Las ventajas y desventajas del trabajo remoto","Cómo reducir costos de transporte","El proceso de contratación de una empresa"], correct:1, level:1},
+          {q:"Según el texto, ¿qué beneficio del trabajo remoto se menciona?", options:["Mejor trabajo en equipo","Más viajes","Ahorro de tiempo","Salarios más altos"], correct:2, level:2},
+          {q:"¿Qué se puede inferir sobre los modelos híbridos?", options:["Son ilegales en la mayoría de países","Intentan combinar los beneficios de la oficina y el trabajo remoto","Son solo para gerentes","Eliminan todo desplazamiento"], correct:1, level:2},
+          {q:"En este contexto, la palabra \u201Cdifuminar\u201D es más cercana en significado a:", options:["aclarar","confundir","eliminar","fortalecer"], correct:1, level:3}
+        ]
+      },
+      advanced: {
+        title:"La ética de la automatización",
+        passage:"A medida que la inteligencia artificial asume tareas antes reservadas a los humanos, las sociedades enfrentan una pregunta difícil: ¿quién es responsable cuando un sistema automatizado causa daño? Algunos argumentan que la regulación debería ir por detrás de la innovación, dando a los ingenieros libertad para experimentar. Otros insisten en que las salvaguardas deben incorporarse antes de su implementación, no añadirse después. Lo que rara vez se discute, sin embargo, es que la confianza pública, una vez erosionada, es extremadamente difícil de reconstruir.",
+        questions:[
+          {q:"¿Qué tensión describe el texto?", options:["Si la IA debería reemplazar completamente a los trabajadores humanos","Cómo equilibrar la innovación con la regulación y la responsabilidad","El costo de construir sistemas automatizados","Qué países lideran la investigación en IA"], correct:1, level:2},
+          {q:"¿Qué creen 'otros' según el texto?", options:["La regulación debería llegar después de la implementación","Las salvaguardas deben incorporarse desde el inicio","La confianza no importa en este debate","Los ingenieros no deberían tener supervisión"], correct:1, level:3},
+          {q:"¿Qué se puede inferir sobre la confianza pública según el texto?", options:["Se reconstruye rápidamente una vez perdida","Es frágil y difícil de restaurar","No tiene relación con la automatización","Solo importa a los reguladores"], correct:1, level:3},
+          {q:"La palabra \u201Cerosionada\u201D es más cercana en significado a:", options:["fortalecida","dañada gradualmente","medida","ignorada"], correct:1, level:4}
+        ]
+      }
+    },
+    listening:{
+      foundational:[
+        {
+          title:"Clip 1 — En la cafetería",
+          text:"¡Buenos días! Quisiera un café mediano con leche, por favor. En realidad, ¿podría hacerlo grande? ¿Tienen algún pastel sin gluten hoy? Perfecto, también llevaré uno de esos. ¿Cuánto es en total?",
+          questions:[
+            {q:"¿Qué tamaño de café pide finalmente el cliente?", options:["Pequeño","Mediano","Grande","Extra grande"], correct:2, level:1},
+            {q:"¿Sobre qué más pregunta el cliente, además del café?", options:["Sabores de té","Pasteles sin gluten","Contraseña del wifi","Horario de apertura"], correct:1, level:1}
+          ]
+        },
+        {
+          title:"Clip 2 — Planes de fin de semana",
+          text:"Tenía muchas ganas de ir de excursión este fin de semana, pero el pronóstico cambió por completo. En lugar de sol, ahora se espera lluvia intensa desde el sábado por la mañana hasta el domingo por la noche. Así que, en lugar de las montañas, algunos estamos pensando en visitar esa nueva exposición de arte en el centro. No es lo que había planeado originalmente, pero podría resultar un cambio agradable.",
+          questions:[
+            {q:"¿Por qué cambiaron los planes del hablante?", options:["Se enfermó","El pronóstico del clima cambió","Las montañas estaban cerradas","Perdió el interés en las excursiones"], correct:1, level:2},
+            {q:"¿Cómo se siente el hablante respecto al nuevo plan?", options:["Enojado","Indiferente, posiblemente positivo","Devastado","Confundido"], correct:1, level:2}
+          ]
+        }
+      ],
+      advanced:[
+        {
+          title:"Clip 1 — Reprogramar una entrevista",
+          text:"Hola, te llamo por nuestra entrevista programada para el jueves a las diez. Surgió algo de mi parte, ¿sería posible moverla al viernes por la tarde? Sé que es con poco tiempo de aviso y de verdad ofrezco disculpas por la molestia. Solo quiero asegurarme de poder prestarle toda mi atención a la conversación, en lugar de hacerla con prisa.",
+          questions:[
+            {q:"¿Por qué la persona pide reprogramar?", options:["Ya no quiere el trabajo","Surgió algo inesperado","Olvidó la entrevista","El entrevistador canceló primero"], correct:1, level:3},
+            {q:"¿Qué quiere evitar la persona?", options:["Llegar tarde","Hacer la conversación con prisa","Hablar demasiado","Perder la fecha límite"], correct:1, level:3}
+          ]
+        },
+        {
+          title:"Clip 2 — Un cambio de opinión",
+          text:"Antes pensaba que trabajar muchas horas era simplemente el precio de la ambición, algo que pagabas sin cuestionarlo si querías avanzar. Sin embargo, últimamente he cambiado de opinión: el agotamiento no te hace más dedicado, solo te hace menos efectivo y, con el tiempo, menos presente en las partes de la vida que realmente te sostienen.",
+          questions:[
+            {q:"¿Cuál era la creencia anterior del hablante?", options:["Las horas largas eran innecesarias","Las horas largas eran simplemente el costo de la ambición","La ambición estaba sobrevalorada","La efectividad importaba más que las horas"], correct:1, level:4},
+            {q:"¿Cuál es la opinión actual del hablante sobre el agotamiento?", options:["Demuestra dedicación","Reduce la efectividad sin ayudar","Es imposible de evitar","Solo afecta a ciertas carreras"], correct:1, level:4}
+          ]
+        }
+      ]
+    },
+    writing:{
+      prompt:"Describe un reto reciente que enfrentaste y cómo lo resolviste.",
+      hint:"Escribe entre 80 y 120 palabras.",
+      minWords:60
+    }
+  }
+};
+
+const CURRICULUM_TEMPLATES = {
+  A2:[
+    ["Presentaciones y datos personales","Vocabulario básico para hablar de ti mismo"],
+    ["Rutinas diarias","Presente simple y expresiones de frecuencia"],
+    ["Comida y compras","Vocabulario práctico para situaciones cotidianas"],
+    ["Preguntas y respuestas básicas","Estructuras de pregunta y fluidez inicial"],
+    ["El pasado simple","Contar eventos cotidianos"],
+    ["Direcciones y lugares","Vocabulario de ciudad y orientación"],
+    ["Planes futuros simples","Expresar intenciones y planes"],
+    ["Comparativos y superlativos","Describir y comparar personas y cosas"],
+    ["Conversación guiada","Practicar situaciones reales simples"],
+    ["Repaso y simulacro","Conversación integradora y feedback"]
+  ],
+  B1:[
+    ["Diagnóstico y objetivos","Afinar el plan según tus metas"],
+    ["Pasado vs. presente perfecto","Precisión en tiempos verbales"],
+    ["Opiniones y acuerdos","Expresar y defender puntos de vista"],
+    ["Vocabulario de trabajo y estudios","Ampliar vocabulario funcional"],
+    ["Condicionales","Primer y segundo condicional"],
+    ["Narrar experiencias pasadas","Fluidez al contar historias"],
+    ["Comprensión auditiva","Noticias y podcasts breves"],
+    ["Escritura funcional","Correos y mensajes formales"],
+    ["Conversación libre","Temas de actualidad"],
+    ["Simulacro y plan de refuerzo","Evaluación de progreso"]
+  ],
+  B2:[
+    ["Diagnóstico detallado","Objetivos personalizados por debilidad"],
+    ["Conectores avanzados","Estructuras complejas y cohesión"],
+    ["Modales y matices","Precisión gramatical avanzada"],
+    ["Debate","Argumentar y defender puntos de vista"],
+    ["Vocabulario académico/profesional","Registro más formal"],
+    ["Comprensión auditiva avanzada","Entrevistas y conferencias"],
+    ["Escritura persuasiva","Ensayos cortos y argumentación escrita"],
+    ["Fluidez en role-play","Situaciones reales complejas"],
+    ["Matices de vocabulario","Registro formal vs. informal"],
+    ["Simulacro tipo Cambridge","Evaluación final y feedback"]
+  ],
+  C1:[
+    ["Diagnóstico de precisión","Matices finos de nivel avanzado"],
+    ["Estructuras idiomáticas","Naturalidad y estilo"],
+    ["Debate avanzado","Argumentación compleja"],
+    ["Contenido auténtico","Comprensión auditiva nativa"],
+    ["Escritura académica/profesional","Redacción de alto nivel"],
+    ["Vocabulario especializado","Según el objetivo del alumno"],
+    ["Registro formal vs. informal","Adaptar el tono según contexto"],
+    ["Presentaciones orales","Defender ideas con fluidez"],
+    ["Simulacro de certificación","Práctica tipo examen internacional"],
+    ["Plan de mantenimiento","Perfeccionamiento continuo"]
+  ]
+};
+
+/* ---------------------------------------------------------
+   ESTADO
+--------------------------------------------------------- */
+const VOCAB_QUESTIONS_TOTAL = 6;
+
+/* Acceso al panel: SOLO por URL secreta (?admin=1), nunca enlazado en la UI pública.
+   Cambia esta contraseña antes de publicar. Esto es una barrera básica, no
+   reemplaza un backend con autenticación real — los leads siguen viviendo en
+   almacenamiento compartido del artefacto, así que trata esta URL como confidencial. */
+const ADMIN_PASSWORD = "cambia-esta-clave";
+let ADMIN_UNLOCKED = false;
+
+let state = {
+  step:"intro",
+  lang:null,
+  contact:{name:"",phone:"",goal:"viajar",availability:"tarde"},
+
+  // vocabulario adaptativo
+  vocabTierIndex:1, // arranca en B1
+  vocabAsked:[],    // [{tierIndex, correct}]
+  vocabUsedIdx:[[],[],[],[]], // índices ya usados por tier, para no repetir
+  currentVocabItem:null,
+  currentVocabTier:1,
+
+  contentTier:"foundational", // se decide al terminar vocabulario
+
+  readingAnswers:[],
+  readingIdx:0,
+
+  listenAnswers:[],
+  listenClipIdx:0,
+  listenQIdx:0,
+  playCounts:[0,0],
+
+  writingText:"",
+  result:null,
+  error:null
+};
+
+function setState(patch){ state = {...state, ...patch}; render(); }
+
+/* ---------------------------------------------------------
+   UTILIDADES
+--------------------------------------------------------- */
+function speak(text, ttsLang){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = ttsLang;
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function weightedScore(answers, items){
+  let got=0, max=0;
+  items.forEach((it,i)=>{
+    max += it.level;
+    if(answers[i]===it.correct) got += it.level;
+  });
+  return {got,max};
+}
+
+function levelFromPct(pct){
+  if(pct<0.20) return {code:"A1",label:"Principiante"};
+  if(pct<0.40) return {code:"A2",label:"Básico"};
+  if(pct<0.60) return {code:"B1",label:"Intermedio"};
+  if(pct<0.80) return {code:"B2",label:"Intermedio-alto"};
+  if(pct<0.95) return {code:"C1",label:"Avanzado"};
+  return {code:"C2",label:"Dominio"};
+}
+
+function templateForLevel(code){
+  if(code==="A1"||code==="A2") return CURRICULUM_TEMPLATES.A2;
+  if(code==="B1") return CURRICULUM_TEMPLATES.B1;
+  if(code==="B2") return CURRICULUM_TEMPLATES.B2;
+  return CURRICULUM_TEMPLATES.C1;
+}
+
+/* ---------------------------------------------------------
+   ENVÍO DE LEADS A GOOGLE SHEETS
+   1) Crea una Google Sheet nueva.
+   2) Extensiones > Apps Script, pega el código del archivo
+      "google-apps-script.gs" que te entregué junto a este HTML.
+   3) Implementar > Nueva implementación > Tipo "Aplicación web"
+      > Ejecutar como "Yo" > Acceso "Cualquier usuario".
+   4) Copia la URL que te da (termina en /exec) y pégala abajo.
+--------------------------------------------------------- */
+const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyH-vaLLj5sc1T1EJiB7ZlGQuRTBHUkkOHPWg2uoTtaCBoy9lr_WbflOps7k6ImWwSA/exec";
+
+async function saveLead(record){
+  // Respaldo local (para que el panel /?admin=1 siga funcionando como bitácora secundaria)
+  try{
+    const key = `leads:${Date.now()}_${(record.name||'anon').replace(/\s+/g,'_').toLowerCase()}`;
+    await window.storage.set(key, JSON.stringify(record), true);
+  }catch(e){ console.error("No se pudo guardar el lead:", e); }
+
+  // Envío principal a Google Sheets
+  if(SHEETS_WEBHOOK_URL && SHEETS_WEBHOOK_URL.startsWith("http")){
+    try{
+      await fetch(SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors", // Apps Script no responde con headers CORS; no-cors evita que el navegador bloquee el envío
+        headers: {"Content-Type": "text/plain;charset=utf-8"}, // evita el preflight que Apps Script no maneja bien
+        body: JSON.stringify(record)
+      });
+    }catch(e){ console.error("No se pudo enviar el lead a Google Sheets:", e); }
+  } else {
+    console.warn("SHEETS_WEBHOOK_URL no configurada: el lead solo quedó en el respaldo local.");
+  }
+}
+
+/* ---------------------------------------------------------
+   MOTOR ADAPTATIVO DE VOCABULARIO
+--------------------------------------------------------- */
+function pickVocabQuestion(tierIndex){
+  const c = CONTENT[state.lang];
+  const bank = c.vocabBank[tierIndex];
+  const used = state.vocabUsedIdx[tierIndex];
+  let available = bank.map((_,i)=>i).filter(i=>!used.includes(i));
+  if(available.length === 0){
+    // si ya se usaron todas las de ese nivel, reciclamos (caso límite, no debería pasar con 6 preguntas y 3 por nivel)
+    available = bank.map((_,i)=>i);
+  }
+  const pickIdx = available[Math.floor(Math.random()*available.length)];
+  return {item: bank[pickIdx], tierIndex, poolIdx: pickIdx};
+}
+
+function startVocab(){
+  const first = pickVocabQuestion(1); // arranca en B1
+  setState({
+    step:"vocab",
+    vocabTierIndex:1,
+    vocabAsked:[],
+    vocabUsedIdx:[[],[],[],[]],
+    currentVocabItem: first.item,
+    currentVocabTier: first.tierIndex,
+    currentVocabPoolIdx: first.poolIdx
+  });
+}
+
+/* ---------------------------------------------------------
+   EVALUACIÓN FINAL (IA + fallback)
+--------------------------------------------------------- */
+async function runAssessment(){
+  const c = CONTENT[state.lang];
+
+  // Vocabulario: reconstituir items con nivel = tier en que se preguntaron
+  const vocabItemsForScoring = state.vocabAsked.map(a => ({level: a.tierIndex+1, correct:0, given:0}));
+  let vocabGot=0, vocabMax=0, vocabCorrectCount=0;
+  state.vocabAsked.forEach(a=>{
+    vocabMax += (a.tierIndex+1);
+    if(a.correct){ vocabGot += (a.tierIndex+1); vocabCorrectCount++; }
+  });
+
+  const readingSet = c.reading[state.contentTier];
+  const readingScore = weightedScore(state.readingAnswers, readingSet.questions);
+  const readingCorrect = state.readingAnswers.filter((a,i)=>a===readingSet.questions[i].correct).length;
+
+  const listenSet = c.listening[state.contentTier];
+  const listenItems = [...listenSet[0].questions, ...listenSet[1].questions];
+  const listenScore = weightedScore(state.listenAnswers, listenItems);
+  const listenCorrect = state.listenAnswers.filter((a,i)=>a===listenItems[i].correct).length;
+
+  const totalGot = vocabGot + readingScore.got + listenScore.got;
+  const totalMax = vocabMax + readingScore.max + listenScore.max;
+  const pct = totalGot/totalMax;
+  const base = levelFromPct(pct);
+
+  let aiResult = null;
+  try{
+    const systemPrompt = `Eres un examinador certificado de idiomas estilo Cambridge (marco CEFR). Recibirás resultados de un test adaptativo de opción múltiple (vocabulario, lectura, escucha) y una muestra de escritura libre de un estudiante que está aprendiendo ${c.name}. El test de vocabulario fue adaptativo: la dificultad subió o bajó según los aciertos del estudiante, así que el nivel máximo alcanzado importa tanto como el número de aciertos.
+Tu tarea:
+1. Confirma o ajusta el nivel CEFR general (A1-C2) considerando el puntaje objetivo Y la calidad real de la escritura (gramática, vocabulario, coherencia, longitud).
+2. Da una puntuación de 0 a 100 para cada sección: vocabulario, lectura, escucha, escritura.
+3. Identifica 2-3 fortalezas y 2-3 áreas de mejora ESPECÍFICAS, basadas en errores reales que veas en la muestra de escritura (si está vacía o es muy corta, basa las áreas de mejora en eso).
+4. Diseña un currículo personalizado de EXACTAMENTE 10 clases (título corto + foco concreto de cada clase), apropiado para el nivel y las debilidades detectadas.
+Responde ÚNICAMENTE con un objeto JSON válido, sin texto adicional, sin markdown, sin backticks, con este esquema exacto:
+{"level":"B1","levelLabel":"Intermedio","summary":"resumen de 1-2 frases","strengths":["...","..."],"weaknesses":["...","..."],"sectionScores":{"vocabulario":70,"lectura":65,"escucha":60,"escritura":55},"curriculum":[{"clase":1,"titulo":"...","foco":"..."}]}
+El array "curriculum" debe tener exactamente 10 elementos.`;
+
+    const maxTierReached = Math.max(...state.vocabAsked.map(a=>a.tierIndex));
+    const userPayload = {
+      idioma: c.name,
+      nivelBaseEstimadoPorPuntaje: base.code,
+      vocabularioAdaptativo:{
+        secuenciaDeNiveles: state.vocabAsked.map(a=>TIERS[a.tierIndex]+(a.correct?" (correcta)":" (incorrecta)")),
+        nivelMasAltoAlcanzado: TIERS[maxTierReached],
+        aciertos: `${vocabCorrectCount}/${state.vocabAsked.length}`
+      },
+      lectura: { nivelDelTexto: state.contentTier, aciertos: `${readingCorrect}/${readingSet.questions.length}` },
+      escucha: { nivelDelAudio: state.contentTier, aciertos: `${listenCorrect}/${listenItems.length}` },
+      muestraDeEscritura: state.writingText || "(el estudiante no escribió nada)"
+    };
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model:"claude-sonnet-4-6",
+        max_tokens:1500,
+        system: systemPrompt,
+        messages:[{role:"user", content: JSON.stringify(userPayload)}]
+      })
+    });
+    const data = await response.json();
+    const textBlocks = (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n");
+    const clean = textBlocks.replace(/```json|```/g,"").trim();
+    aiResult = JSON.parse(clean);
+    if(!aiResult.curriculum || aiResult.curriculum.length < 1) throw new Error("curriculum vacío");
+  }catch(e){
+    console.error("Evaluación IA falló, usando fallback local:", e);
+    aiResult = null;
+  }
+
+  let finalResult;
+  if(aiResult){
+    finalResult = aiResult;
+  } else {
+    const template = templateForLevel(base.code);
+    finalResult = {
+      level: base.code,
+      levelLabel: base.label,
+      summary: `Con base en tus respuestas (incluido el nivel máximo de dificultad al que llegaste en vocabulario), tu nivel estimado de ${c.name} es ${base.code} (${base.label}). Este resultado usa un cálculo local porque no se pudo contactar la evaluación por IA en este momento.`,
+      strengths: ["Completaste el test entero, lo cual ya indica compromiso real con aprender."],
+      weaknesses: state.writingText.trim().length < 10
+        ? ["No se recibió una muestra de escritura suficiente para evaluar redacción."]
+        : ["Revisar la sección de escritura con un profesor para feedback detallado."],
+      sectionScores:{
+        vocabulario: Math.round((vocabGot/vocabMax)*100),
+        lectura: Math.round((readingCorrect/readingSet.questions.length)*100),
+        escucha: Math.round((listenCorrect/listenItems.length)*100),
+        escritura: state.writingText.trim().length > 40 ? 55 : 30
+      },
+      curriculum: template.map((t,i)=>({clase:i+1, titulo:t[0], foco:t[1]+ ` (en tu ${c.name})`}))
+    };
+  }
+
+  await saveLead({
+    name: state.contact.name,
+    phone: state.contact.phone,
+    goal: state.contact.goal,
+    availability: state.contact.availability,
+    lang: c.name,
+    level: finalResult.level,
+    levelLabel: finalResult.levelLabel,
+    date: new Date().toISOString()
+  });
+
+  setState({step:"results", result: finalResult});
+}
+
+/* ---------------------------------------------------------
+   RENDER — INTRO / CONTACTO
+--------------------------------------------------------- */
+function renderIntro(){
+  return `
+    <p class="eyebrow">Test de nivel adaptativo · CEFR</p>
+    <h1 class="title">Descubre tu nivel real de idioma en 10 minutos</h1>
+    <p class="lead">Vocabulario, lectura, escucha y escritura — igual que un examen internacional. Las preguntas se ajustan a tus respuestas: si aciertas, suben de dificultad; si fallas, bajan. Al final recibes tu nivel exacto (A1–C2) y un plan de 10 clases diseñado para ti.</p>
+    <div class="field">
+      <label>¿Qué idioma quieres evaluar?</label>
+      <div class="choice-row">
+        <div class="choice" data-action="pick-lang" data-lang="en">Inglés</div>
+        <div class="choice" data-action="pick-lang" data-lang="es">Español</div>
+      </div>
+    </div>
+    <div class="footer-note" style="text-align:left;margin-top:6px;">Tu tiempo aproximado: 10-12 minutos.</div>
+  `;
+}
+
+function renderContact(){
+  const c = state.contact;
+  return `
+    <p class="eyebrow">Paso 1 de 5</p>
+    <h1 class="title" style="font-size:23px;">Antes de empezar, ¿cómo te contactamos?</h1>
+    <p class="lead">Usamos esto solo para enviarte tu resultado y tu plan de clases.</p>
+    <div class="field">
+      <label>Nombre</label>
+      <input id="inpName" type="text" placeholder="Tu nombre" value="${escapeHtml(c.name)}">
+    </div>
+    <div class="field">
+      <label>WhatsApp o email</label>
+      <input id="inpPhone" type="text" placeholder="Ej: +52 55 1234 5678" value="${escapeHtml(c.phone)}">
+    </div>
+    <div class="field">
+      <label>¿Cuál es tu objetivo principal?</label>
+      <select id="inpGoal">
+        ${["viajar","trabajo","examen oficial","conversación general","otro"].map(g=>`<option value="${g}" ${c.goal===g?'selected':''}>${cap(g)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="field">
+      <label>¿Cuándo tienes disponibilidad para clases?</label>
+      <select id="inpAvail">
+        ${["mañana","tarde","noche","fines de semana"].map(a=>`<option value="${a}" ${c.availability===a?'selected':''}>${cap(a)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" data-action="back-intro">Atrás</button>
+      <button class="btn btn-primary" data-action="start-vocab">Comenzar test</button>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — VOCABULARIO (adaptativo)
+--------------------------------------------------------- */
+function renderVocab(){
+  const item = state.currentVocabItem;
+  const askedCount = state.vocabAsked.length;
+  return `
+    <p class="eyebrow">Sección 1 · Vocabulario y gramática (adaptativo)</p>
+    ${progressBar(2,6)}
+    <p class="q-count">Pregunta ${askedCount+1} de ${VOCAB_QUESTIONS_TOTAL} · Nivel actual: ${TIERS[state.currentVocabTier]}</p>
+    <p class="q-text">${item.q}</p>
+    <div class="choice-row">
+      ${item.options.map((opt,i)=>`<div class="choice" data-action="answer-vocab" data-idx="${i}">${opt}</div>`).join("")}
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — LECTURA
+--------------------------------------------------------- */
+function renderReading(){
+  const c = CONTENT[state.lang];
+  const set = c.reading[state.contentTier];
+  const item = set.questions[state.readingIdx];
+  const tierLabel = state.contentTier === "advanced" ? "Avanzado (B2-C1)" : "Base (A2-B1)";
+  return `
+    <p class="eyebrow">Sección 2 · Comprensión de lectura · Nivel del texto: ${tierLabel}</p>
+    ${progressBar(3,6)}
+    <div class="passage-box">
+      <h3>${set.title}</h3>
+      ${set.passage}
+    </div>
+    <p class="q-count">Pregunta ${state.readingIdx+1} de ${set.questions.length}</p>
+    <p class="q-text">${item.q}</p>
+    <div class="choice-row">
+      ${item.options.map((opt,i)=>`<div class="choice" data-action="answer-reading" data-idx="${i}">${opt}</div>`).join("")}
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — LISTENING
+--------------------------------------------------------- */
+function renderListening(){
+  const c = CONTENT[state.lang];
+  const set = c.listening[state.contentTier];
+  const clip = set[state.listenClipIdx];
+  const item = clip.questions[state.listenQIdx];
+  const globalQ = state.listenClipIdx*2 + state.listenQIdx + 1;
+  const totalQ = set.length * 2;
+  const playsLeft = 2 - state.playCounts[state.listenClipIdx];
+  const tierLabel = state.contentTier === "advanced" ? "Avanzado (B2-C1)" : "Base (A2-B1)";
+  return `
+    <p class="eyebrow">Sección 3 · Comprensión auditiva · Nivel del audio: ${tierLabel}</p>
+    ${progressBar(4,6)}
+    <div class="listen-box">
+      <button class="listen-btn" data-action="play-clip" ${playsLeft<=0?'disabled':''}>▶</button>
+      <div>
+        <div class="listen-title">${clip.title}</div>
+        <div class="listen-meta">${playsLeft>0 ? `Puedes reproducirlo ${playsLeft} vez/veces más` : 'Ya usaste tus reproducciones'}</div>
+      </div>
+    </div>
+    <p class="q-count">Pregunta ${globalQ} de ${totalQ}</p>
+    <p class="q-text">${item.q}</p>
+    <div class="choice-row">
+      ${item.options.map((opt,i)=>`<div class="choice" data-action="answer-listen" data-idx="${i}">${opt}</div>`).join("")}
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — ESCRITURA
+--------------------------------------------------------- */
+function renderWriting(){
+  const c = CONTENT[state.lang];
+  const words = state.writingText.trim().length ? state.writingText.trim().split(/\s+/).length : 0;
+  const ok = words >= c.writing.minWords;
+  return `
+    <p class="eyebrow">Sección 4 · Escritura</p>
+    ${progressBar(5,6)}
+    <p class="q-text" style="margin-bottom:4px;">${c.writing.prompt}</p>
+    <p style="font-size:13px;color:var(--text-soft);margin:0 0 14px;">${c.writing.hint}</p>
+    <div class="field">
+      <textarea id="writingArea" placeholder="Escribe aquí tu respuesta...">${escapeHtml(state.writingText)}</textarea>
+    </div>
+    <div class="word-count ${ok?'ok':''}" id="wordCount">${words} palabras ${ok?'✓':`(mínimo ${c.writing.minWords})`}</div>
+    <div class="btn-row">
+      <button class="btn btn-primary btn-full" data-action="submit-writing">Ver mi resultado</button>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — LOADING
+--------------------------------------------------------- */
+function renderLoading(){
+  return `
+    <div class="loader-wrap">
+      <div class="stamp-spin"></div>
+      <p style="font-family:'Spectral',serif;font-size:18px;color:var(--ink);font-weight:600;margin:0 0 6px;">Sellando tu pasaporte de idioma...</p>
+      <p style="font-size:13.5px;color:var(--text-soft);">Estamos calculando tu nivel y diseñando tu plan de clases.</p>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — RESULTADOS
+--------------------------------------------------------- */
+function renderResults(){
+  const r = state.result;
+  const c = CONTENT[state.lang];
+  const scores = r.sectionScores || {};
+  const scoreEntries = [
+    ["Vocabulario", scores.vocabulario ?? 0],
+    ["Lectura", scores.lectura ?? 0],
+    ["Escucha", scores.escucha ?? 0],
+    ["Escritura", scores.escritura ?? 0]
+  ];
+  return `
+    <div class="result-stamp">
+      <div class="stamp-circle">
+        <div class="stamp-level">${r.level}</div>
+        <div class="stamp-sub">${c.name}</div>
+      </div>
+      <p class="result-label">${r.levelLabel}</p>
+      <p class="result-summary">${r.summary || ""}</p>
+    </div>
+
+    <div class="score-grid">
+      ${scoreEntries.map(([label,val])=>`
+        <div class="score-card">
+          <div class="score-card-label">${label}</div>
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:${val}%"></div></div>
+          <div class="score-num">${val}/100</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="sw-block">
+      <p class="sw-title">Tus fortalezas</p>
+      <ul class="sw-list">${(r.strengths||[]).map(s=>`<li>${s}</li>`).join("")}</ul>
+    </div>
+    <div class="sw-block">
+      <p class="sw-title">Áreas de mejora</p>
+      <ul class="sw-list">${(r.weaknesses||[]).map(s=>`<li>${s}</li>`).join("")}</ul>
+    </div>
+
+    <div class="sw-block">
+      <p class="sw-title">Tu plan de 10 clases personalizado</p>
+      <ul class="curriculum-list">
+        ${(r.curriculum||[]).map(item=>`
+          <li class="curriculum-item">
+            <div class="curriculum-num">${item.clase}</div>
+            <div>
+              <div class="curriculum-title">${item.titulo}</div>
+              <div class="curriculum-focus">${item.foco}</div>
+            </div>
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <h3>Reserva tu plan de 10 clases</h3>
+      <p>Te contactamos por WhatsApp para agendar tu primera clase con este currículo ya armado.</p>
+      <button class="btn btn-amber btn-full" data-action="cta-whatsapp">Quiero mis 10 clases</button>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RENDER — ADMIN (panel simple de leads)
+--------------------------------------------------------- */
+async function renderAdmin(){
+  const main = document.getElementById("main");
+
+  if(!ADMIN_UNLOCKED){
+    const pass = prompt("Contraseña del panel:");
+    if(pass !== ADMIN_PASSWORD){
+      main.innerHTML = `
+        <p class="eyebrow">Acceso denegado</p>
+        <h1 class="title" style="font-size:22px;">Contraseña incorrecta</h1>
+        <div class="btn-row"><button class="btn btn-outline" data-action="back-intro">Volver al inicio</button></div>
+      `;
+      state.step = "intro"; // no queda "atascado" en admin al recargar
+      return;
+    }
+    ADMIN_UNLOCKED = true;
+  }
+
+  let rows = [];
+  try{
+    const list = await window.storage.list("leads:", true);
+    if(list && list.keys){
+      for(const k of list.keys){
+        try{
+          const r = await window.storage.get(k, true);
+          if(r && r.value) rows.push(JSON.parse(r.value));
+        }catch(e){}
+      }
+    }
+  }catch(e){ console.error(e); }
+  rows.sort((a,b)=> new Date(b.date) - new Date(a.date));
+
+  main.innerHTML = `
+    <p class="eyebrow">Panel interno</p>
+    <h1 class="title" style="font-size:22px;">Leads capturados (${rows.length})</h1>
+    <p class="lead" style="font-size:13px;">Acceso protegido por contraseña. Aun así, no compartas este enlace ni la contraseña públicamente.</p>
+    ${rows.length===0 ? '<p style="color:var(--text-soft);font-size:14px;">Todavía no hay leads.</p>' : rows.map(r=>`
+      <div class="admin-row">
+        <div>
+          <strong>${escapeHtml(r.name||'—')}</strong> · ${escapeHtml(r.phone||'—')}<br>
+          <span style="color:var(--text-soft);">${r.lang} · ${r.level} (${r.levelLabel}) · objetivo: ${escapeHtml(r.goal||'—')} · disp: ${escapeHtml(r.availability||'—')}</span>
+        </div>
+        <div style="color:var(--text-soft);font-family:'Space Mono',monospace;font-size:11px;white-space:nowrap;">${r.date ? new Date(r.date).toLocaleDateString() : ''}</div>
+      </div>
+    `).join("")}
+    <div class="btn-row">
+      <button class="btn btn-outline" data-action="back-intro">Volver al inicio</button>
+      ${rows.length ? `<button class="btn btn-amber" data-action="export-csv">Descargar CSV</button>` : ''}
+    </div>
+  `;
+  window.__leadsRows = rows;
+}
+
+/* ---------------------------------------------------------
+   HELPERS DE RENDER
+--------------------------------------------------------- */
+function progressBar(activeStep, total){
+  let segs = "";
+  for(let i=1;i<=total;i++){
+    let cls = "progress-seg";
+    if(i < activeStep) cls += " done";
+    else if(i === activeStep) cls += " active";
+    segs += `<div class="${cls}"></div>`;
+  }
+  return `<div class="progress-track">${segs}</div>`;
+}
+function escapeHtml(s){
+  return (s||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+/* ---------------------------------------------------------
+   RENDER PRINCIPAL
+--------------------------------------------------------- */
+function render(){
+  const main = document.getElementById("main");
+  if(state.step === "admin"){ renderAdmin(); return; }
+  let html = "";
+  switch(state.step){
+    case "intro": html = renderIntro(); break;
+    case "contact": html = renderContact(); break;
+    case "vocab": html = renderVocab(); break;
+    case "reading": html = renderReading(); break;
+    case "listening": html = renderListening(); break;
+    case "writing": html = renderWriting(); break;
+    case "loading": html = renderLoading(); break;
+    case "results": html = renderResults(); break;
+  }
+  main.innerHTML = html;
+
+  if(state.step === "writing"){
+    const ta = document.getElementById("writingArea");
+    ta.addEventListener("input", ()=>{
+      state.writingText = ta.value;
+      const c = CONTENT[state.lang];
+      const words = ta.value.trim().length ? ta.value.trim().split(/\s+/).length : 0;
+      const ok = words >= c.writing.minWords;
+      const wc = document.getElementById("wordCount");
+      wc.textContent = `${words} palabras ${ok?'✓':`(mínimo ${c.writing.minWords})`}`;
+      wc.className = "word-count" + (ok ? " ok" : "");
+    });
+  }
+
+  if(state.step === "intro"){
+    const fn = document.getElementById("footerNote");
+    if(fn) fn.innerHTML = `Lenguaje Real · Test de nivel adaptativo estilo Cambridge (CEFR)`;
+  }
+}
+
+/* ---------------------------------------------------------
+   MANEJO DE EVENTOS
+--------------------------------------------------------- */
+document.addEventListener("click", (e)=>{
+  const el = e.target.closest("[data-action]");
+  if(!el) return;
+  const action = el.dataset.action;
+
+  if(action === "pick-lang"){
+    setState({lang: el.dataset.lang, step:"contact"});
+  }
+  else if(action === "back-intro"){
+    setState({step:"intro"});
+  }
+  else if(action === "go-admin"){
+    e.preventDefault();
+  }
+  else if(action === "admin-logout"){
+    ADMIN_UNLOCKED = false;
+    setState({step:"intro"});
+  }
+  else if(action === "start-vocab"){
+    const name = document.getElementById("inpName").value.trim();
+    const phone = document.getElementById("inpPhone").value.trim();
+    const goal = document.getElementById("inpGoal").value;
+    const availability = document.getElementById("inpAvail").value;
+    if(!name || !phone){
+      alert("Por favor completa tu nombre y WhatsApp/email para continuar.");
+      return;
+    }
+    state.contact = {name,phone,goal,availability};
+    startVocab();
+  }
+  else if(action === "answer-vocab"){
+    const idx = parseInt(el.dataset.idx);
+    const item = state.currentVocabItem;
+    const tierIndex = state.currentVocabTier;
+    const correct = idx === item.correct;
+
+    const asked = [...state.vocabAsked, {tierIndex, correct}];
+    const used = state.vocabUsedIdx.map(arr=>[...arr]);
+    used[tierIndex].push(state.currentVocabPoolIdx);
+
+    if(asked.length >= VOCAB_QUESTIONS_TOTAL){
+      // terminó vocabulario -> decidir tier de contenido para lectura/escucha
+      const finalTier = correct ? Math.min(tierIndex+1,3) : Math.max(tierIndex-1,0);
+      const contentTier = finalTier <= 1 ? "foundational" : "advanced";
+      setState({
+        vocabAsked: asked,
+        vocabUsedIdx: used,
+        contentTier,
+        step:"reading",
+        readingIdx:0,
+        readingAnswers:[]
+      });
+    } else {
+      const nextTier = correct ? Math.min(tierIndex+1,3) : Math.max(tierIndex-1,0);
+      const next = pickVocabQuestion(nextTier);
+      setState({
+        vocabAsked: asked,
+        vocabUsedIdx: used,
+        currentVocabItem: next.item,
+        currentVocabTier: next.tierIndex,
+        currentVocabPoolIdx: next.poolIdx
+      });
+    }
+  }
+  else if(action === "answer-reading"){
+    const idx = parseInt(el.dataset.idx);
+    const answers = [...state.readingAnswers];
+    answers[state.readingIdx] = idx;
+    const c = CONTENT[state.lang];
+    const set = c.reading[state.contentTier];
+    if(state.readingIdx + 1 < set.questions.length){
+      setState({readingAnswers:answers, readingIdx: state.readingIdx+1});
+    } else {
+      setState({readingAnswers:answers, step:"listening", listenClipIdx:0, listenQIdx:0, listenAnswers:[], playCounts:[0,0]});
+    }
+  }
+  else if(action === "play-clip"){
+    const c = CONTENT[state.lang];
+    const set = c.listening[state.contentTier];
+    const clip = set[state.listenClipIdx];
+    const counts = [...state.playCounts];
+    if(counts[state.listenClipIdx] < 2){
+      speak(clip.text, c.ttsLang);
+      counts[state.listenClipIdx]++;
+      setState({playCounts:counts});
+    }
+  }
+  else if(action === "answer-listen"){
+    const idx = parseInt(el.dataset.idx);
+    const answers = [...state.listenAnswers];
+    const globalIdx = state.listenClipIdx*2 + state.listenQIdx;
+    answers[globalIdx] = idx;
+    const c = CONTENT[state.lang];
+    const set = c.listening[state.contentTier];
+    const clip = set[state.listenClipIdx];
+    if(state.listenQIdx + 1 < clip.questions.length){
+      setState({listenAnswers:answers, listenQIdx: state.listenQIdx+1});
+    } else if(state.listenClipIdx + 1 < set.length){
+      setState({listenAnswers:answers, listenClipIdx: state.listenClipIdx+1, listenQIdx:0});
+    } else {
+      setState({listenAnswers:answers, step:"writing", writingText:""});
+    }
+  }
+  else if(action === "submit-writing"){
+    const c = CONTENT[state.lang];
+    const words = state.writingText.trim().length ? state.writingText.trim().split(/\s+/).length : 0;
+    if(words < c.writing.minWords){
+      if(!confirm(`Tu respuesta tiene ${words} palabras (recomendado: ${c.writing.minWords}+). ¿Quieres continuar de todas formas?`)) return;
+    }
+    setState({step:"loading"});
+    runAssessment();
+  }
+  else if(action === "export-csv"){
+    const rows = window.__leadsRows || [];
+    const header = ["name","phone","lang","level","levelLabel","goal","availability","date"];
+    const csv = [header.join(",")].concat(
+      rows.map(r => header.map(h => `"${(r[h]??'').toString().replace(/"/g,'""')}"`).join(","))
+    ).join("\n");
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "leads_lenguaje_real.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  else if(action === "cta-whatsapp"){
+    const r = state.result;
+    const c = state.contact;
+    const msg = `Hola, soy ${c.name}. Acabo de hacer el test de nivel de Lenguaje Real. Mi nivel es ${r.level} (${r.levelLabel}) en ${CONTENT[state.lang].name}. Quiero reservar mi plan de 10 clases.`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+});
+
+// Manejo de selección visual para choices de opción múltiple (resaltar antes de avanzar)
+document.addEventListener("click", (e)=>{
+  const el = e.target.closest(".choice[data-action]");
+  if(!el) return;
+  const siblings = el.parentElement.querySelectorAll(".choice");
+  siblings.forEach(s=>s.classList.remove("selected"));
+  el.classList.add("selected");
+});
+
+if(new URLSearchParams(window.location.search).get("admin") === "1"){
+  state.step = "admin";
+}
+render();
+</script>
+</body>
+</html>
